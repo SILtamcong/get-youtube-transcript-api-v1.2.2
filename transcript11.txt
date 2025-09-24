@@ -1,0 +1,257 @@
+hey guys thanks for tuning in to simtech
+channel in the series of tutorial on
+stm32 coding for everyone so if you are
+just getting started and you are not
+sure how to actually get going with
+programming the stm32
+microcontroller you are on the right
+place because here we're going to start
+from scratch okay this is what it is
+called coding for everyone now in this
+tutorial we're basically going to have a
+look at the clock configuration of the
+stm32 microcontroller so this is what
+you get if you create a project for the
+first time and you click on the ioc
+option here it will open these graphical
+representation of your microcontroller
+right there now if you are not too
+family on how to get to this point here
+please watch my tutorial on installing
+and creating a new project with the
+stm32 cube IDE now when you are here
+click on the clock configuration those
+clock configuration here already got
+some default settings here you can
+basically just load into your program
+because these default configuration is
+based on the board selection that you
+already select when you are creating a
+new project okay I'm using the stm32
+nucleo
+f33 4r8 board now you might be using a
+different one but believe me the clock
+configuration is very much similar
+although it will have different values
+loaded by default because this one of
+mine here said that the maximum
+frequency that I can run this chip here
+is 72 megahertz okay yours might be
+different might be more or less now
+right now my board is actually on a
+default of 64 megahertz and as you can
+see all my peripherals here they can
+only run up to a 64 megahertz so you
+cannot have your peripheral buses or
+clock wherever running at a frequency
+higher than that now if I have to change
+this now and
+3272 megahertz which is a maximum mind
+you you cannot set it to higher than
+this now if I set it to 72 it will have
+to basically readjust all the settings
+so that the whole system can run at a
+clock frequency of 70 Hertz now you can
+see no solution fund using the current
+selected so do you want to use the other
+source then I'm gonna say yes
+so now it's looking for a possible
+solution for running on a 72 megahertz
+there we go now after finding the
+solution for 72 megahertz clock
+frequency now you can see that the
+changes have been affected and all my
+peripherals have been adjusted to match
+the high frequency that the chip will be
+running if you look at the clock
+configuration diagram here you realize
+that there's some area that's a gray out
+well this is because you have only
+selected a few pins that you actually
+going to be using so that basically
+means some other area that are basically
+disabled on your system pins here
+they're also going to be grayed out here
+so you won't have to modify them
+whatsoever so you can only modify the
+clock configuration based on your
+pre-selected settings here for your pins
+now this clock configuration diagram is
+basically very much self-explanatory so
+if you want to find out more about this
+all you have to do is do basically
+Hoover on top of any block now right now
+if I hover on the ADC one
+0.2 prescala here where I basically get
+it's a clock divider is not available to
+enable it one of the following RCC
+models or IPS have to be configured from
+the pinout tab so it basically is
+telling me if I want to have access to
+basically controlling this right all I
+have to do is basically to enable one of
+these functions on the pin configuration
+tab like what I said earlier so if I go
+ahead like this timer one source
+multiplexer here so if I go back into my
+pin out configurations and find the
+timers right so I choose like timer one
+and enable this timer and once we enable
+it automatically we going to see that
+we'll be able to switch and change to
+Whatever frequency we want here on the
+timer configuration so let's go ahead
+and choose a clock Source right so let's
+just go easy and say internal clock
+Source right so when I say select
+internal crosses there are some other
+options that must be selected here now
+this is basically if you want a pwm
+frequency and all other things I've got
+a tutorial out on how to configure the
+pwm frequency with your stm32 this is
+basically where you play out you select
+your channel and all other things now
+let's head back to the clock
+configuration and you can see as soon as
+we enable that timer we now have this
+option here available where we can
+basically change and put whatever value
+we want to put them for our clock and
+once you input it it will have to also
+look for a solution for you so that this
+configuration can be able to load in and
+work accordingly in your system
+now let's move slightly up here where
+we've got RTC clock Max now the RTC
+clock mass is basically the real-time
+clock multiplexer it's got three uh
+input clocks that you can select on now
+these RTC real-time clock multiplexer
+it's basically for application where you
+really want to keep times if you are
+writing a script that you need to keep
+time stamping or you want to manage your
+event based on the real-time clock
+triggers you basically will have to
+enable these uh features here okay
+that's going to manage the real-time
+clock for you and in this multiplexer as
+I've said earlier you've got three
+options so the first one here is your
+HSE which is your high speed external
+oscillator now this is not so often used
+because uh it it's really very specific
+application that will use a high speed
+external oscillator otherwise most
+application will be based on your
+internal high speed frequency now you've
+got a second option here which is your
+lse that is your low speed external
+oscillator that you use uh web page on
+the
+32.7 kilohertz clock frequency
+oscillators now these uh crystal
+oscillators they really very much you
+can find them on almost every
+microcontroller board this is an example
+one you can see X2 here that is your
+external oscillator with a 32.7
+kilohertz of frequency okay so if you
+want to use a real-time clock you're
+going to be depending on this one to
+clocking for you the third option will
+be the
+lsirc now this is really uh it depend on
+application most application okay if you
+are just running a simple application
+you can also use this because this RC
+basically mean you're going to have a
+resistance any capacitor to basically
+set your timer for your external clock
+oscillator so now this the accuracy is
+not the same as having your Crystal
+oscillator running here right if you
+select to use the the resistor and
+capacitor make sure that your resistance
+and capacitors that you choose they've
+got very good tolerances otherwise it's
+going to have a very low accuracy right
+there are plenty of multiplexer in this
+clock configuration diagram let's look
+at another one down here which is MCO
+Source it's also gray out because it is
+indeed not being used now these MCO
+source is basically mean is stand for
+microcontroller clock output right so it
+basically it's a feature it's a hardware
+feature that basically lets you choose
+right which clock you're going to and
+put on your MCU pins once you select it
+and you are able to use it now as always
+you can see that these multiplexer got
+the tons of of options where it can
+actually select the source of the clock
+where it's coming from you can choose
+from a system clock you can choose from
+LSI
+hce just as these multiplexer so that's
+going to be the same story there this
+feature is mostly reserved for diagnosis
+or measurement purposes so for the kind
+of applications that you will be testing
+mostly for the peripheral library and
+other things we won't be using it most
+of the time right so what else can we
+look at here now the peripheral clock
+frequencies they set from here you can
+indeed also modify them from here
+because you can see you've got option to
+type in anything so if you want to
+change the apb1 timer clock basically
+just change it and say we want to put 48
+megahertz on that clock it will
+basically reconfigure uh your whole
+clock signal sources so that you can so
+that it can actually match as well what
+you just stopped there as you can see
+it's basically write everything back
+Rowan let's look at the one last
+multiplexer before we can close up this
+tutorial and also guys if you find this
+tutorial useful don't forget to give it
+a thumbs up and subscribe to simtech
+channel that would be highly appreciated
+so let's look at the PLL Source Max
+right also known as the face locked Loop
+now this first lock loop is basically a
+configuration that's allow you to select
+the input source to this PLL circuit
+here as you can see and the PLL circuit
+is also feeding in a clock Source right
+to the system clock multiplexer and it's
+also fading to this timer source
+multiplexer so basically that's what
+these PL Source Max is basically doing
+there so this PLL circuit is really a
+very critical component that's
+responsible for generating a high
+frequency clock from a low frequency
+source so make sure what you are doing
+when you're working on that section
+there right so basically that is it guys
+for this system uh clock configurations
+and please remember you must never
+exceed these 72 megahertz for my
+particular board yours might be
+different regardless of what you are
+doing there it must never go above that
+otherwise your code is not going to work
+so that is it guys uh for this tutorial
+thanks for watching once again and don't
+forget to subscribe and stay tuned for
+the next tutorial where we're going to
+discuss about the stm32 external
+interrupt so basically the ability to
+interrupt your processes from an
+external event so until next time cheers
